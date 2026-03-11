@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traducteur Liturgique — Français · Ewe</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bordeaux:#6B1F2A;--bordeaux2:#842535;--or:#B8943E;--or-clair:#D4AE60;
+  --fond:#F7F3EC;--fond2:#EDE7D9;--blanc:#FEFCF8;--texte:#1C1410;--texte2:#6B5A48;
+  --bord:#DDD3C0;--bord2:#C8BAA0;--vert:#2D5A3D;--rouge:#7A1C1C;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{font-size:15px}
+body{font-family:'Source Sans 3',sans-serif;background:var(--fond);color:var(--texte);min-height:100vh;padding-bottom:72px}
+header{background:var(--bordeaux)}
+.entete{display:flex;align-items:center;gap:13px;padding:18px 18px 14px}
+.croix{width:36px;height:36px;flex-shrink:0}
+.entete h1{font-family:'Lora',serif;font-size:1.2rem;font-weight:600;color:#F0E4C8}
+.entete h1 span{display:block;font-size:0.68rem;color:rgba(255,255,255,0.42);font-weight:300;letter-spacing:.07em;text-transform:uppercase;margin-top:2px;font-style:normal}
+.entete-droite{margin-left:auto}
+.pill{font-size:.67rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:3px;border:1px solid}
+.pill.demo{color:#D4AE60;border-color:rgba(212,174,96,.35);background:rgba(212,174,96,.1)}
+.pill.actif{color:#7FD49A;border-color:rgba(127,212,154,.35);background:rgba(127,212,154,.1)}
+.pill.erreur{color:#E09090;border-color:rgba(224,144,144,.35);background:rgba(224,144,144,.1)}
+.filet{height:2px;background:linear-gradient(90deg,transparent,var(--or),var(--or-clair),var(--or),transparent)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--blanc);border-top:1px solid var(--bord);display:flex;z-index:100;box-shadow:0 -2px 12px rgba(28,20,16,.08)}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px 7px;border:none;background:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;color:var(--texte2);font-size:.6rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;gap:3px;position:relative;transition:color .15s}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb.actif{color:var(--bordeaux)}
+.nb.actif::after{content:'';position:absolute;top:0;width:32px;height:2px;background:var(--bordeaux);border-radius:0 0 2px 2px}
+.page{display:none}.page.actif{display:block}
+main{padding:14px;max-width:660px;margin:0 auto}
+.bloc{background:var(--blanc);border:1px solid var(--bord);border-radius:6px;margin-bottom:12px;overflow:hidden}
+.bloc-tit{padding:9px 14px;background:var(--fond);border-bottom:1px solid var(--bord);font-family:'Lora',serif;font-size:.82rem;font-style:italic;color:var(--bordeaux);display:flex;align-items:center;gap:7px}
+.tiret{width:14px;height:1px;background:var(--or);flex-shrink:0}
+.bloc-corps{padding:13px 14px}
+.note{background:#FFFAED;border:1px solid #D4B84A;border-left:3px solid #D4B84A;border-radius:4px;padding:10px 13px;margin-bottom:12px;font-size:.78rem;color:#5A4200;line-height:1.6}
+.note strong{display:block;margin-bottom:2px}
+textarea{width:100%;border:1px solid var(--bord);border-radius:4px;padding:11px 12px;font-family:'Source Sans 3',sans-serif;font-size:.88rem;color:var(--texte);background:var(--fond);resize:vertical;min-height:130px;line-height:1.7;transition:border-color .15s}
+textarea:focus{outline:none;border-color:var(--bordeaux);background:var(--blanc)}
+textarea::placeholder{color:var(--bord2);font-style:italic;font-size:.84rem}
+.upload{margin-top:9px;border:1px dashed var(--bord2);border-radius:4px;padding:13px;text-align:center;cursor:pointer;transition:all .15s;color:var(--texte2)}
+.upload:hover{border-color:var(--or);background:var(--fond2)}
+.upload p{font-size:.8rem;line-height:1.55}
+.upload small{font-size:.7rem;color:var(--bord2);display:block;margin-top:2px}
+#fi{display:none}
+.btn-p{width:100%;background:var(--bordeaux);color:#F5EAD4;border:none;border-radius:5px;padding:14px;font-family:'Lora',serif;font-size:1rem;font-style:italic;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;transition:background .15s}
+.btn-p:hover:not(:disabled){background:var(--bordeaux2)}
+.btn-p:disabled{opacity:.5;cursor:not-allowed}
+.roue{width:16px;height:16px;border:2px solid rgba(245,234,212,.3);border-top-color:#F5EAD4;border-radius:50%;animation:tourne .75s linear infinite;display:none}
+@keyframes tourne{to{transform:rotate(360deg)}}
+#zr{display:none}
+.vl{display:flex;flex-wrap:wrap;gap:5px}
+.ev{font-size:.71rem;font-weight:600;color:#4A3000;background:#FFF3CC;border:1px solid #D4A830;padding:3px 9px;border-radius:3px;font-family:'Lora',serif;font-style:italic}
+.aucun{font-size:.78rem;color:var(--texte2);font-style:italic}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:460px){.grille{grid-template-columns:1fr}}
+.col{border:1px solid var(--bord);border-radius:4px;overflow:hidden}
+.col-h{padding:7px 11px;font-size:.67rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bord);color:var(--texte2);background:var(--fond)}
+.col-h.ew{background:var(--bordeaux);color:rgba(245,234,212,.8);border-bottom-color:transparent}
+.col-b{padding:8px}
+.seg{padding:6px 8px;border-radius:3px;margin-bottom:2px;font-size:.85rem;line-height:1.65;transition:background .1s}
+.seg:hover{background:var(--fond)}
+.seg.vs{background:#FFFAED;border-left:2px solid var(--or);padding-left:9px}
+.lc{font-size:.65rem;color:var(--texte2);text-decoration:underline;cursor:pointer;margin-left:5px;vertical-align:middle;background:none;border:none;font-family:'Source Sans 3',sans-serif;transition:color .1s}
+.lc:hover{color:var(--bordeaux)}
+.zc{display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--bord)}
+.zc textarea{min-height:50px;font-size:.82rem;margin-bottom:5px}
+.bv{background:var(--vert);color:white;border:none;border-radius:3px;padding:5px 12px;font-size:.76rem;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-weight:600}
+.bv:hover{opacity:.88}
+.rangee{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.bs{flex:1;min-width:100px;background:var(--blanc);border:1px solid var(--bord);border-radius:4px;padding:9px 11px;font-size:.78rem;font-family:'Source Sans 3',sans-serif;font-weight:500;color:var(--texte);cursor:pointer;transition:all .13s;text-align:center}
+.bs:hover{border-color:var(--bordeaux);color:var(--bordeaux);background:var(--fond)}
+.bs.att:hover{border-color:var(--rouge);color:var(--rouge)}
+.ih{padding:11px 14px;border-bottom:1px solid var(--bord);cursor:pointer;transition:background .1s;display:flex;align-items:center;gap:10px}
+.ih:last-child{border-bottom:none}
+.ih:hover{background:var(--fond)}
+.pt{width:6px;height:6px;background:var(--or);border-radius:50%;flex-shrink:0;margin-top:2px}
+.hc{flex:1;min-width:0}
+.he{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{font-size:.67rem;color:var(--texte2);margin-top:2px}
+.hv{text-align:center;padding:30px 16px;color:var(--texte2);font-size:.82rem;font-style:italic;line-height:1.8}
+.chp{width:100%;border:1px solid var(--bord);border-radius:4px;padding:9px 12px;font-size:.82rem;font-family:monospace;color:var(--texte);background:var(--fond);transition:border-color .15s}
+.chp:focus{outline:none;border-color:var(--bordeaux)}
+.rf{display:flex;gap:7px;align-items:center;margin-bottom:7px}
+.bc{font-size:.67rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:3px;border:1px solid}
+.bc.demo{color:#8A6A00;border-color:#D4A830;background:#FFF8DC}
+.bc.ok{color:#1A4A2A;border-color:#4A9A6A;background:#E8F5EE}
+.bc.erreur{color:#6A1A1A;border-color:#C06060;background:#FFF0EE}
+.encart{background:var(--fond);border:1px solid var(--bord);border-radius:4px;padding:11px 13px;font-size:.76rem;color:var(--texte2);line-height:1.65;margin-top:9px}
+.encart strong{color:var(--texte)}
+.encart code{background:var(--bord);padding:1px 4px;border-radius:3px;font-size:.73rem;color:var(--bordeaux)}
+.sep{height:1px;background:var(--bord);margin:12px 0}
+.ve{background:var(--bordeaux);border-radius:5px;padding:18px;margin-top:8px;text-align:center}
+.ve p{font-family:'Lora',serif;font-style:italic;font-size:.95rem;color:#F0E4C8;line-height:1.75;margin-bottom:7px}
+.ve small{font-size:.68rem;color:rgba(255,255,255,.4)}
+.il{font-size:.8rem;color:var(--texte2);line-height:2}
+.il strong{color:var(--texte)}
+</style>
+</head>
+<body>
+<header>
+  <div class="entete">
+    <svg class="croix" viewBox="0 0 36 36" fill="none">
+      <rect x="14.5" y="2" width="7" height="32" rx="3.5" fill="#C8A45A"/>
+      <rect x="2" y="12" width="32" height="7" rx="3.5" fill="#C8A45A"/>
+    </svg>
+    <h1>Traducteur Liturgique<span>Français vers Ewe — Outil d'église</span></h1>
+    <div class="entete-droite"><span class="pill demo" id="sp">Démo</span></div>
+  </div>
+  <div class="filet"></div>
+</header>
+<nav>
+  <button class="nb actif" onclick="go('traduire',this)">
+    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Traduire
+  </button>
+  <button class="nb" onclick="go('historique',this)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Historique
+  </button>
+  <button class="nb" onclick="go('reglages',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Réglages
+  </button>
+  <button class="nb" onclick="go('apropos',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>À propos
+  </button>
+</nav>
+<main>
+<div class="page actif" id="page-traduire">
+  <div class="note" id="nd"><strong>Mode démonstration</strong>Les traductions affichées sont simulées. Connectez le serveur dans les Réglages pour utiliser le vrai modèle.</div>
+  <div class="bloc">
+    <div class="bloc-tit"><span class="tiret"></span>Texte à traduire</div>
+    <div class="bloc-corps">
+      <textarea id="ti" placeholder="Collez ici votre sermon, lecture ou texte en français...&#10;&#10;Exemple : Dieu est amour. Comme il est écrit en Jean 3:16..." rows="6"></textarea>
+      <div class="upload" onclick="document.getElementById('fi').click()">
+        <p>Importer un fichier — Word, PDF ou texte (.txt)</p>
+        <small>Cliquer pour choisir un fichier</small>
+      </div>
+      <input type="file" id="fi" accept=".docx,.pdf,.txt" onchange="charger(this)">
+    </div>
+  </div>
+  <button class="btn-p" id="bt" onclick="traduire()">
+    <div class="roue" id="ro"></div>
+    <span id="btx">Traduire en Ewe</span>
+  </button>
+  <div id="zr">
+    <div class="bloc">
+      <div class="bloc-tit"><span class="tiret"></span>Versets bibliques détectés</div>
+      <div class="bloc-corps">
+        <div class="vl" id="lv"></div>
+        <p class="aucun" id="ma" style="display:none">Aucun verset biblique détecté dans ce texte.</p>
+      </div>
+    </div>
+    <div class="bloc">
+      <div class="bloc-tit"><span class="tiret"></span>Traduction</div>
+      <div class="bloc-corps" style="padding:8px">
+        <div class="grille">
+          <div class="col"><div class="col-h">Français — original</div><div class="col-b" id="cfr"></div></div>
+          <div class="col"><div class="col-h ew">Ewe — traduction</div><div class="col-b" id="cew"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rangee">
+      <button class="bs" onclick="exporter()">Exporter (.txt)</button>
+      <button class="bs" onclick="window.print()">Imprimer</button>
+      <button class="bs" onclick="sauv()">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-historique">
+  <div class="bloc"><div class="bloc-tit"><span class="tiret"></span>Traductions sauvegardées</div><div id="lh"></div></div>
+  <div class="rangee">
+    <button class="bs" onclick="expCorr()">Exporter les corrections (CSV)</button>
+    <button class="bs att" onclick="vider()">Vider l'historique</button>
+  </div>
+  <div class="encart" style="margin-top:9px">Le fichier CSV des corrections sert à améliorer le modèle lors du prochain entraînement mensuel.</div>
+</div>
+<div class="page" id="page-reglages">
+  <div class="bloc">
+    <div class="bloc-tit"><span class="tiret"></span>Connexion au serveur</div>
+    <div class="bloc-corps">
+      <p style="font-size:.78rem;color:var(--texte2);margin-bottom:9px;line-height:1.55">Entrez l'adresse ngrok du Notebook Serveur pour activer la traduction par le vrai modèle.</p>
+      <div class="rf">
+        <input type="text" class="chp" id="us" placeholder="https://xxxx.ngrok-free.app" style="flex:1">
+        <button class="bs" style="flex:none;min-width:auto" onclick="tester()">Tester</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:7px">
+        <span class="bc demo" id="bc">Démo</span>
+        <span id="mc" style="font-size:.72rem;color:var(--texte2)">Aucun serveur configuré</span>
+      </div>
+      <div class="encart"><strong>Comment obtenir l'adresse ngrok :</strong><br>1. Ouvrez le Notebook Serveur dans Google Colab<br>2. Activez le GPU T4 et lancez toutes les cellules<br>3. Copiez le lien <code>https://xxxx.ngrok-free.app</code><br>4. Collez-le ici et cliquez sur Tester</div>
+    </div>
+  </div>
+  <div class="bloc">
+    <div class="bloc-tit"><span class="tiret"></span>Données locales</div>
+    <div class="bloc-corps">
+      <div id="sl" style="font-size:.8rem;color:var(--texte2);line-height:2"></div>
+      <div class="sep"></div>
+      <button class="bs att" onclick="tout()">Effacer toutes les données locales</button>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-apropos">
+  <div class="bloc">
+    <div class="bloc-tit"><span class="tiret"></span>À propos</div>
+    <div class="bloc-corps">
+      <div class="il">
+        <p><strong>Traducteur Liturgique</strong> — Version démonstration</p>
+        <p><strong>Modèle :</strong> Transformer Français vers Ewe (OpenNMT-py)</p>
+        <p><strong>Données :</strong> Bible EWERV + corpus AI4D (~54 000 paires)</p>
+        <p><strong>Objectif :</strong> 80 % traduction automatique, 20 % correction humaine</p>
+      </div>
+      <div class="sep"></div>
+      <p style="font-size:.78rem;color:var(--texte2);line-height:1.65">Les corrections effectuées dans l'interface sont enregistrées localement et peuvent être exportées chaque mois pour améliorer le modèle lors du ré-entraînement.</p>
+      <div class="ve">
+        <p>« Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle. »</p>
+        <small>Jean 3:16 — Louis Segond</small>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+let sURL=localStorage.getItem('su')||'',demo=true,hist=JSON.parse(localStorage.getItem('hist')||'[]'),corr=JSON.parse(localStorage.getItem('corr')||'[]'),pFR=[],pEW=[];
+window.onload=()=>{if(sURL){document.getElementById('us').value=sURL;tester(true)}affH();affS()};
+function go(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('actif'));document.querySelectorAll('.nb').forEach(x=>x.classList.remove('actif'));document.getElementById('page-'+n).classList.add('actif');b.classList.add('actif');if(n==='reglages')affS()}
+async function tester(s=false){
+  const url=document.getElementById('us').value.trim(),bc=document.getElementById('bc'),mc=document.getElementById('mc'),sp=document.getElementById('sp');
+  if(!url){demo=true;bc.className='bc demo';bc.textContent='Démo';mc.textContent='Aucun serveur configuré';majNote();return}
+  sURL=url;localStorage.setItem('su',url);bc.className='bc demo';bc.textContent='Test...';
+  try{const r=await fetch(url+'/ping',{signal:AbortSignal.timeout(5000)});if(r.ok){demo=false;bc.className='bc ok';bc.textContent='Connecté';sp.className='pill actif';sp.textContent='Actif';mc.textContent='Serveur opérationnel'}else throw 0}
+  catch{demo=true;bc.className='bc erreur';bc.textContent='Erreur';sp.className='pill erreur';sp.textContent='Erreur';mc.textContent='Serveur inaccessible — mode démo actif'}
+  majNote()}
+function majNote(){document.getElementById('nd').style.display=demo?'block':'none'}
+function detV(t){const re=/\b(Gen[eè]se|Exode|L[eé]vitique|Nombres|Deut[eé]ronome|Josu[eé]|Juges|Ruth|[12]\s*Samuel|[12]\s*Rois|Job|Psaumes?|Proverbes?|[EÉ]sa[ïi]e|J[eé]r[eé]mie|[EÉ]z[eé]chiel|Daniel|Matthieu|Marc|Luc|Jean|Actes|Romains|[12]\s*Corinthiens?|Galates|[EÉ]ph[eé]siens?|Philippiens?|Colossiens?|H[eé]breux|Jacques|[123]\s*Pierre|[123]\s*Jean|Apocalypse|Mt|Mc|Lc|Jn|Rm|[12]Co|Gal|Col|Heb|Jc|Ap|Ps)\s+(\d+)[:\.,](\d+)/gi;const res=[];let m;while((m=re.exec(t))!==null)res.push({ref:m[0]});return res}
+const D={dieu:'Mawu',amour:'lɔ̃lɔ̃',paix:'ŋutifafa',lumière:'vovoli',vie:'gbɔgbɔ',monde:'xexeame',seigneur:'Aƒetɔ',grâce:'lɔ̃lɔ̃ kaba',foi:'nusɔsɔ',église:'habobo',prière:'bubukpɔkpɔ',esprit:'gbɔgbɔ',saint:'kɔkɔe',vérité:'nyateƒe',frères:'srɔ̃lawo',amen:'Amen',gloire:'diɖoɖo'};
+function sim(p){let r=p;for(const[f,e]of Object.entries(D))r=r.replace(new RegExp('\\b'+f+'\\b','gi'),e);return r!==p?r:p+' [démo]'}
+function dec(t){return t.split(/(?<=[.!?»])\s+|(?<=\n)/).map(s=>s.trim()).filter(s=>s.length>4)}
+async function traduire(){
+  const t=document.getElementById('ti').value.trim();if(!t){alert('Veuillez entrer un texte.');return}
+  const bt=document.getElementById('bt'),ro=document.getElementById('ro'),bx=document.getElementById('btx');
+  bt.disabled=true;ro.style.display='block';bx.textContent='Traduction en cours...';
+  const vs=detV(t);pFR=dec(t);
+  try{if(!demo&&sURL){const r=await fetch(sURL+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texte:t,segments:pFR}),signal:AbortSignal.timeout(30000)});const d=await r.json();pEW=d.traductions||pFR.map(sim)}else{await new Promise(r=>setTimeout(r,800));pEW=pFR.map(sim)}}catch{pEW=pFR.map(sim)}
+  const lv=document.getElementById('lv'),ma=document.getElementById('ma');lv.innerHTML='';
+  if(vs.length){ma.style.display='none';vs.forEach(v=>{const e=document.createElement('span');e.className='ev';e.textContent=v.ref;lv.appendChild(e)})}else ma.style.display='block';
+  const cFR=document.getElementById('cfr'),cEW=document.getElementById('cew');cFR.innerHTML='';cEW.innerHTML='';
+  pFR.forEach((ph,i)=>{
+    const ev=vs.some(v=>ph.includes(v.ref.split(' ')[0]));
+    const sF=document.createElement('div');sF.className='seg'+(ev?' vs':'');sF.textContent=ph;cFR.appendChild(sF);
+    const sE=document.createElement('div');sE.className='seg'+(ev?' vs':'');sE.id='s'+i;
+    const tE=document.createElement('span');tE.id='t'+i;tE.textContent=pEW[i]||'...';
+    const bC=document.createElement('button');bC.className='lc';bC.textContent='corriger';bC.onclick=()=>{const z=document.getElementById('z'+i);z.style.display=z.style.display==='block'?'none':'block'};
+    const zC=document.createElement('div');zC.className='zc';zC.id='z'+i;zC.innerHTML=`<textarea id="ta${i}">${pEW[i]||''}</textarea><button class="bv" onclick="val(${i})">Valider</button>`;
+    sE.appendChild(tE);sE.appendChild(bC);sE.appendChild(zC);cEW.appendChild(sE)});
+  const zr=document.getElementById('zr');zr.style.display='block';setTimeout(()=>zr.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  bt.disabled=false;ro.style.display='none';bx.textContent='Traduire à nouveau'}
+function val(i){const v=document.getElementById('ta'+i).value.trim();if(!v)return;document.getElementById('t'+i).textContent=v;document.getElementById('z'+i).style.display='none';corr.push({date:new Date().toISOString(),fr:pFR[i]||'',modele:pEW[i]||'',correction:v,valide:1});localStorage.setItem('corr',JSON.stringify(corr));pEW[i]=v;affS();const s=document.getElementById('s'+i);s.style.background='#EEF7EE';setTimeout(()=>s.style.background='',1500)}
+function sauv(){if(!pFR.length){alert('Aucune traduction à sauvegarder.');return}const t=document.getElementById('ti').value.trim();hist.unshift({id:Date.now(),date:new Date().toLocaleString('fr-FR'),extrait:t.substring(0,70)+(t.length>70?'...':''),fr:pFR,ew:pEW});if(hist.length>20)hist.pop();localStorage.setItem('hist',JSON.stringify(hist));affH();affS();alert('Sauvegardé.')}
+function affH(){const el=document.getElementById('lh');if(!hist.length){el.innerHTML='<div class="hv">Aucune traduction sauvegardée.<br>Elles apparaîtront ici après sauvegarde.</div>';return}el.innerHTML=hist.map((x,i)=>`<div class="ih" onclick="chH(${i})"><div class="pt"></div><div class="hc"><div class="he">${x.extrait}</div><div class="hd">${x.date}</div></div><button class="lc" onclick="event.stopPropagation();delH(${i})">supprimer</button></div>`).join('')}
+function chH(i){const x=hist[i];if(!x)return;document.getElementById('ti').value=(x.fr||[]).join(' ');go('traduire',document.querySelectorAll('.nb')[0])}
+function delH(i){hist.splice(i,1);localStorage.setItem('hist',JSON.stringify(hist));affH()}
+function vider(){if(!confirm('Vider tout l\'historique ?'))return;hist=[];localStorage.setItem('hist','[]');affH();affS()}
+function expCorr(){if(!corr.length){alert('Aucune correction enregistrée.');return}const en='date,texte_fr,traduction_modele,correction_humaine,valide\n',li=corr.map(c=>`"${c.date}","${(c.fr||'').replace(/"/g,'""')}","${(c.modele||'').replace(/"/g,'""')}","${(c.correction||'').replace(/"/g,'""')}",${c.valide||1}`).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([en+li],{type:'text/csv;charset=utf-8'}));a.download='corrections_'+new Date().toISOString().split('T')[0]+'.csv';a.click()}
+function exporter(){if(!pFR.length){alert('Aucune traduction à exporter.');return}const corps=pFR.map((f,i)=>`FR : ${f}\nEW : ${pEW[i]||'...'}\n`).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([`Traduction liturgique — ${new Date().toLocaleString('fr-FR')}\n${'─'.repeat(44)}\n\n${corps}`],{type:'text/plain;charset=utf-8'}));a.download='traduction_'+new Date().toISOString().split('T')[0]+'.txt';a.click()}
+function charger(i){const f=i.files[0];if(!f)return;if(f.name.endsWith('.txt')){const r=new FileReader();r.onload=e=>{document.getElementById('ti').value=e.target.result};r.readAsText(f,'utf-8')}else alert(`Fichier "${f.name}" reçu.\n\nL'extraction Word/PDF nécessite le serveur connecté.\nEn mode démo, collez le texte manuellement.`)}
+function affS(){const el=document.getElementById('sl');if(!el)return;el.innerHTML=`Traductions sauvegardées : <strong>${hist.length}</strong><br>Corrections enregistrées : <strong>${corr.length}</strong>`}
+function tout(){if(!confirm('Effacer toutes les données locales ?'))return;localStorage.clear();hist=[];corr=[];affH();affS()}
+</script>
+</body>
+</html>
